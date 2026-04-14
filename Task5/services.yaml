@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: front-end
+  template:
+    metadata:
+      labels:
+        role: front-end
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+spec:
+  selector:
+    role: front-end
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: back-end-api
+  template:
+    metadata:
+      labels:
+        role: back-end-api
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-api-service
+spec:
+  selector:
+    role: back-end-api
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: admin-front-end
+  template:
+    metadata:
+      labels:
+        role: admin-front-end
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-frontend-service
+spec:
+  selector:
+    role: admin-front-end
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-backend-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      role: admin-back-end-api
+  template:
+    metadata:
+      labels:
+        role: admin-back-end-api
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-backend-api-service
+spec:
+  selector:
+    role: admin-back-end-api
+  ports:
+  - port: 80
+    targetPort: 80
