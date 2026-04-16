@@ -1,0 +1,22 @@
+@startuml
+title Диаграмма контекста для интеграции с сервисами "Умный дом"
+
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/master/C4_Context.puml
+
+Person(user, "Собственник")
+
+System_Boundary(propDev, "PropDevelopment") {
+    System(mobileApp , "app", "мобильное приложение")
+}
+
+System_Boundary(external, "Внешние системы") {
+    System_Ext(houseGate, "Интеллектуальный шлагбаум")
+    System_Ext(houseIntercom, "Интеллектуальный видеодомофон")
+}
+
+Rel(user, mobileApp, "использует приложение")
+
+Rel(mobileApp, houseGate, "использование шлагбаума")
+Rel(mobileApp, houseIntercom, "использование домофона")
+
+@enduml
